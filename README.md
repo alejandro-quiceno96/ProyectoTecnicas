@@ -32,7 +32,7 @@ El proyecto usa bibliotecas estándar de Java y los recursos incluidos en el rep
 | Técnica | Aplicación en el juego |
 | --- | --- |
 | Recursividad | `GestorZonas` recorre las zonas y cuenta las descontaminadas mediante `contarZonasLimpias()`. El resultado aparece en la pantalla de zonas. |
-| Ordenamiento | `Historial` usa `Stream.sorted()` para ordenar los resultados de mayor a menor puntaje y mostrar los tres mejores. |
+| Ordenamiento | `Historial` aplica ordenamiento por inserción con `ordenarPorPuntaje()` y muestra los tres mejores resultados. |
 | Hilos | `GestorAudio` ejecuta tareas de música y efectos sonoros en hilos de Java. |
 | Temporización | Un `Timer` de Swing actualiza el estado y las animaciones de la partida. |
 | Persistencia | El historial se guarda localmente en `puntajes.txt` y el progreso de descontaminación en `zonas.txt`. |

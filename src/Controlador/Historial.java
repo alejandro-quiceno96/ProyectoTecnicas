@@ -5,7 +5,6 @@ import Modelo.Jugador;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Guarda y consulta el historial de puntajes de las partidas.
@@ -59,10 +58,27 @@ public class Historial {
      * @return los mejores puntajes disponibles
      */
     public static List<Jugador> getTop3(){
-        return leerTodos().stream()
-                .sorted((j1, j2) -> Integer.compare(j2.getPuntaje(), j1.getPuntaje()))
-                .limit(3)
-                .collect(Collectors.toList());
+        List<Jugador> historial = new ArrayList<>(leerTodos());
+        ordenarPorPuntaje(historial);
+        return new ArrayList<>(historial.subList(0, Math.min(3, historial.size())));
+    }
+
+    /**
+     * Ordena las partidas de mayor a menor puntaje mediante inserción.
+     * Las partidas empatadas conservan su orden de registro.
+     */
+    private static void ordenarPorPuntaje(List<Jugador> historial) {
+        for (int i = 1; i < historial.size(); i++) {
+            Jugador partida = historial.get(i);
+            int posicion = i;
+
+            while (posicion > 0 && historial.get(posicion - 1).getPuntaje() < partida.getPuntaje()) {
+                historial.set(posicion, historial.get(posicion - 1));
+                posicion--;
+            }
+
+            historial.set(posicion, partida);
+        }
     }
 
 }
